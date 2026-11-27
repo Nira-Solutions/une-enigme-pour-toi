@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<title>Une énigme pour toi ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0b1033; --night2:#1b1550; --gold:#f5d27a; --gold2:#ffe9b0; --pink:#f7b7d2; --ink:#fdf8ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink);
+    background:radial-gradient(ellipse at 50% 120%,#3a2a7a 0%,var(--night2) 40%,var(--night) 100%);
+    min-height:100vh;overflow-x:hidden;
+  }
+  canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .screen{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .hidden{display:none!important}
+
+  /* ---------- Énigme ---------- */
+  .card{
+    width:min(560px,100%);text-align:center;padding:40px 30px 34px;border-radius:22px;
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+    border:1px solid rgba(245,210,122,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 20px 60px rgba(0,0,0,.45), inset 0 0 40px rgba(245,210,122,.06);
+    animation:appear .8s ease both;
+  }
+  @keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  .script{font-family:"Great Vibes",cursive;color:var(--gold);font-weight:400}
+  .card h1{font-size:2.6rem;line-height:1.1;margin-bottom:6px}
+  .sub{font-style:italic;opacity:.8;font-size:1.1rem;margin-bottom:26px}
+  .steps{display:flex;gap:10px;justify-content:center;margin-bottom:26px}
+  .steps span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;
+    border:1px solid rgba(245,210,122,.5);color:var(--gold);font-size:1rem;transition:.4s}
+  .steps span.done{background:var(--gold);color:var(--night);box-shadow:0 0 18px var(--gold)}
+  .steps span.on{box-shadow:0 0 0 3px rgba(245,210,122,.25)}
+  .label{text-transform:uppercase;letter-spacing:.25em;font-size:.8rem;color:var(--pink);margin-bottom:12px}
+  .riddle{font-size:1.45rem;line-height:1.45;margin-bottom:24px;min-height:4.2em}
+  .riddle em{color:var(--gold2)}
+  form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  input{
+    flex:1 1 220px;font:inherit;font-size:1.2rem;padding:12px 16px;border-radius:999px;
+    border:1px solid rgba(245,210,122,.5);background:rgba(0,0,0,.25);color:var(--ink);outline:none;text-align:center
+  }
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,210,122,.2)}
+  button{
+    font:inherit;font-size:1.15rem;font-weight:600;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--night);
+    box-shadow:0 6px 20px rgba(245,210,122,.35);transition:transform .15s
+  }
+  button:active{transform:scale(.97)}
+  .hint-btn{background:none;box-shadow:none;color:var(--gold);font-size:1rem;font-weight:400;text-decoration:underline;padding:6px;margin-top:14px}
+  .hint{font-style:italic;color:var(--pink);margin-top:6px;min-height:1.4em;font-size:1.1rem}
+  .msg{min-height:1.5em;margin-top:14px;font-size:1.15rem}
+  .shake{animation:shake .45s}
+  @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+  /* ---------- Révélation ---------- */
+  #reveal{
+    padding:0;align-items:stretch;
+    background:
+      linear-gradient(180deg,rgba(11,16,51,.55) 0%,rgba(27,21,80,.25) 35%,rgba(11,16,51,.80) 100%),
+      url("chateau.jpg") center 30%/cover no-repeat fixed;
+  }
+  #reveal::before{ /* ambiance nocturne sur la photo */
+    content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 25%,rgba(255,220,150,.18),transparent 55%);
+    mix-blend-mode:screen;pointer-events:none
+  }
+  .hero{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+    text-align:center;padding:7vh 22px 5vh;min-height:100vh}
+  .hero .pre{letter-spacing:.3em;text-transform:uppercase;font-size:.95rem;color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .hero h2{font-size:clamp(3.2rem,11vw,7rem);line-height:1;margin:.15em 0 .1em;text-shadow:0 4px 30px rgba(0,0,0,.7),0 0 30px rgba(245,210,122,.5)}
+  .hero .big{font-size:clamp(1.5rem,4.5vw,2.4rem);font-weight:600;text-shadow:0 3px 16px rgba(0,0,0,.8)}
+  .hero .dates{display:inline-block;margin-top:14px;padding:8px 22px;border-radius:999px;font-size:clamp(1.1rem,3.4vw,1.5rem);
+    background:rgba(11,16,51,.55);border:1px solid rgba(245,210,122,.6);backdrop-filter:blur(4px)}
+  .panel{
+    width:min(760px,100%);margin-top:28px;padding:26px 24px;border-radius:20px;
+    background:rgba(11,16,51,.62);border:1px solid rgba(245,210,122,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+  }
+  .days{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+  .day{padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .day h3{font-size:1.35rem;color:var(--gold);margin-bottom:6px}
+  .day p{font-size:1.12rem;line-height:1.45}
+  .countdown{display:flex;justify-content:center;gap:12px;margin:22px 0 6px;flex-wrap:wrap}
+  .countdown div{min-width:76px;padding:10px 8px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(245,210,122,.3)}
+  .countdown b{display:block;font-size:2rem;color:var(--gold2);font-variant-numeric:tabular-nums}
+  .countdown small{text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;opacity:.8}
+  .note{font-style:italic;font-size:1.2rem;margin-top:14px;line-height:1.5}
+  .sign{font-size:2.2rem;margin-top:8px}
+  .credit{position:absolute;right:10px;bottom:6px;font-size:.7rem;opacity:.55}
+  .credit a{color:inherit}
+  @media (max-width:600px){ .days{grid-template-columns:1fr} #reveal{background-attachment:scroll} .card{padding:32px 20px 28px} }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<!-- ================= ÉNIGME ================= -->
+<section class="screen" id="quiz">
+  <div class="card" id="card">
+    <h1 class="script">Florine,</h1>
+    <p class="sub">une surprise t'attend… mais il faudra d'abord la mériter ✨</p>
+    <div class="steps"><span id="s0">1</span><span id="s1">2</span><span id="s2">3</span></div>
+    <p class="label" id="label">Énigme 1 sur 3</p>
+    <p class="riddle" id="riddle"></p>
+    <form id="form" autocomplete="off">
+      <input id="answer" type="text" placeholder="Ta réponse…" aria-label="Ta réponse" autocapitalize="off" spellcheck="false">
+      <button type="submit">Valider</button>
+    </form>
+    <button class="hint-btn" id="hintBtn" type="button">Besoin d'un indice ?</button>
+    <p class="hint" id="hint"></p>
+    <p class="msg" id="msg"></p>
+  </div>
+</section>
+
+<!-- ================= RÉVÉLATION ================= -->
+<section class="screen hidden" id="reveal">
+  <div class="hero">
+    <div>
+      <p class="pre">Prépare ta valise, ma princesse</p>
+      <h2 class="script">On part à Disneyland&nbsp;!</h2>
+      <p class="big">Deux jours de magie… et le Nouvel An dans le parc 🎆</p>
+      <span class="dates">Mercredi 30 &amp; jeudi 31 décembre 2026</span>
+    </div>
+
+    <div class="panel">
+      <div class="days">
+        <div class="day">
+          <h3>Mercredi 30 décembre</h3>
+          <p>Direction Disneyland Paris&nbsp;! Une première journée à se promener entre les attractions, les parades et les lumières de Noël.</p>
+        </div>
+        <div class="day">
+          <h3>Jeudi 31 décembre</h3>
+          <p>Une deuxième journée dans le parc, puis la <em>soirée du Nouvel An</em> au pied du château, pour passer à 2027 sous les feux d'artifice.</p>
+        </div>
+      </div>
+
+      <div class="countdown" id="countdown" aria-label="Compte à rebours">
+        <div><b id="cd-d">0</b><small>jours</small></div>
+        <div><b id="cd-h">0</b><small>heures</small></div>
+        <div><b id="cd-m">0</b><small>minutes</small></div>
+        <div><b id="cd-s">0</b><small>secondes</small></div>
+      </div>
+      <p class="note">À minuit, on n'oubliera pas la pantoufle de verre.<br>Les frontières entre l'imaginaire et la réalité, on va les effacer ensemble.</p>
+      <p class="sign script">Je t'aime ♥</p>
+    </div>
+  </div>
+  <p class="credit">Photo : <a href="https://fr.wikipedia.org/wiki/Fichier:6270571962_8d7ed4725d_b_(1).jpg" target="_blank" rel="noopener">Wikimedia</a></p>
+</section>
+
+<script>
+/* ---------- Énigmes (réponses encodées pour ne pas se lire dans le code source) ---------- */
+const Q = [
+  { text: "Je suis la toute dernière nuit de l'année.<br>Quand mes <em>douze coups</em> sonnent, tout le monde s'embrasse.<br>Qui suis-je&nbsp;?",
+    hint: "On me fête le 31 décembre… avec des bulles.",
+    a: "WyJub3V2ZWwgYW4iLCJub3V2ZWxhbiIsInJldmVpbGxvbiIsInNhaW50IHN5bHZlc3RyZSIsInN0IHN5bHZlc3RyZSIsInN5bHZlc3RyZSIsIjMxIGRlY2VtYnJlIiwiMzEvMTIiLCJtaW51aXQiLCJub3V2ZWxsZSBhbm5lZSJd" },
+  { text: "Aux mêmes douze coups de minuit, une princesse s'enfuit du bal<br>en laissant derrière elle une <em>pantoufle de verre</em>.<br>Qui est-elle&nbsp;?",
+    hint: "Sa marraine est une fée, et son carrosse redevient citrouille.",
+    a: "WyJjZW5kcmlsbG9uIiwiY2luZGVyZWxsYSJd" },
+  { text: "Je me situe tout près de la <em>Ville Lumière</em>.<br>Chez moi, les frontières entre l'imaginaire et la réalité disparaissent,<br>et un château rose veille sur mes rêves. Qui suis-je&nbsp;?",
+    hint: "Une souris aux grandes oreilles y a élu domicile.",
+    a: "WyJkaXNuZXkiLCJkaXNuZXlsYW5kIiwiZXVyb2Rpc25leSIsImV1cm8gZGlzbmV5IiwibWFybmUgbGEgdmFsbGVlIiwiY2hlc3N5Il0=" }
+];
+const decode = b => JSON.parse(decodeURIComponent(escape(atob(b))));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+  .replace(/[-'’_.,!?]/g," ").replace(/[^a-z0-9/ ]/g,"").replace(/\s+/g," ").trim();
+const wrongMsgs = ["Hmm… pas tout à fait 😉","Presque ! Réessaie…","Ce n'est pas ça, mais tu vas trouver ✨","Non non non… réfléchis encore 💭"];
+
+let step = 0;
+const $ = id => document.getElementById(id);
+function show(i){
+  for(let k=0;k<3;k++){ const s=$("s"+k); s.className = k<i ? "done" : (k===i ? "on" : ""); }
+  $("label").textContent = "Énigme " + (i+1) + " sur 3";
+  $("riddle").innerHTML = Q[i].text;
+  $("hint").textContent = ""; $("msg").textContent = ""; $("answer").value = "";
+  $("card").style.animation="none"; void $("card").offsetWidth; $("card").style.animation="";
+  setTimeout(()=>$("answer").focus(),300);
+}
+$("hintBtn").onclick = () => { $("hint").textContent = Q[step].hint; };
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const v = norm($("answer").value);
+  if(!v) return;
+  const ok = decode(Q[step].a).some(k => v === k || v.includes(k));
+  if(ok){
+    $("s"+step).className = "done";
+    burst(innerWidth/2, innerHeight*0.35, 60);
+    step++;
+    if(step < 3){ $("msg").textContent = "Bravo ! ✨"; setTimeout(()=>show(step), 900); }
+    else { $("msg").textContent = "Bravo ! La magie opère…"; setTimeout(reveal, 1300); }
+  } else {
+    $("msg").textContent = wrongMsgs[Math.floor(Math.random()*wrongMsgs.length)];
+    const c=$("card"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+  }
+};
+function reveal(){
+  $("quiz").classList.add("hidden"); $("reveal").classList.remove("hidden");
+  window.scrollTo(0,0); fireworks = true; tick();
+  for(let i=0;i<6;i++) setTimeout(()=>burst(Math.random()*innerWidth, innerHeight*(.1+Math.random()*.3), 90), i*350);
+}
+
+/* ---------- Compte à rebours (arrivée le 30/12/2026) ---------- */
+const target = new Date("2026-12-30T09:00:00+01:00");
+function tick(){
+  let d = Math.max(0, target - new Date());
+  const D=Math.floor(d/864e5); d-=D*864e5; const H=Math.floor(d/36e5); d-=H*36e5; const M=Math.floor(d/6e4); d-=M*6e4; const S=Math.floor(d/1e3);
+  $("cd-d").textContent=D; $("cd-h").textContent=H; $("cd-m").textContent=M; $("cd-s").textContent=S;
+}
+setInterval(()=>{ if(!$("reveal").classList.contains("hidden")) tick(); },1000);
+
+/* ---------- Ciel étoilé + feux d'artifice ---------- */
+const cv=$("sky"), cx=cv.getContext("2d"); let W,H,stars=[],parts=[],fireworks=false;
+function resize(){ W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio;
+  stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4*devicePixelRatio+.3,p:Math.random()*6.28,s:.01+Math.random()*.03})); }
+addEventListener("resize",resize); resize();
+const cols=["#f5d27a","#ffe9b0","#f7b7d2","#b9d4ff","#ffffff","#ff9ec7","#c8a8ff"];
+function burst(x,y,n){ x*=devicePixelRatio; y*=devicePixelRatio; const c=cols[Math.floor(Math.random()*cols.length)];
+  for(let i=0;i<n;i++){ const a=Math.random()*6.283, v=(1+Math.random()*3.5)*devicePixelRatio;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.25?"#fff":c}); } }
+let last=0;
+function loop(t){
+  cx.clearRect(0,0,W,H);
+  const onReveal = fireworks;
+  if(!onReveal){ for(const s of stars){ s.p+=s.s; cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p)); cx.fillStyle="#fff"; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.283); cx.fill(); } }
+  if(onReveal && t-last>1400+Math.random()*1200){ last=t; burst(Math.random()*innerWidth, innerHeight*(.08+Math.random()*.3), 70); }
+  for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.04*devicePixelRatio; p.vx*=.985; p.vy*=.985; p.l-=.012;
+    if(p.l<=0){parts.splice(i,1);continue;} cx.globalAlpha=p.l; cx.fillStyle=p.c; cx.beginPath(); cx.arc(p.x,p.y,1.8*devicePixelRatio,0,6.283); cx.fill(); }
+  cx.globalAlpha=1; requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* Accès direct à la révélation pour test : ajouter #magie à l'URL */
+if(location.hash==="#magie"){ reveal(); } else { show(0); }
+</script>
+</body>
+</html>
